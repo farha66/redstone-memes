@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Vault</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .video-gallery {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 25px;
+      flex-wrap: wrap;
+      margin-top: 40px;
+    }
+
+    .video-gallery video {
+      width: 300px;
+      height: 200px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(128, 0, 0, 0.4);
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      object-fit: cover;
+    }
+
+    .video-gallery video:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 25px rgba(139, 0, 0, 0.6);
+    }
+
+    /* Modal Style */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      justify-content: center;
+      align-items: center;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-content {
+      max-width: 80%;
+      max-height: 80%;
+      border-radius: 12px;
+      box-shadow: 0 0 25px rgba(255, 0, 0, 0.6);
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 25px;
+      right: 35px;
+      color: white;
+      font-size: 40px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .close-btn:hover {
+      color: #ff4444;
+    }
+
+    .download-btn {
+      position: absolute;
+      top: 25px;
+      left: 35px;
+      background-color: #8b0000;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .download-btn:hover {
+      background-color: #b30000;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <h2>RedStone</h2>
+      <ul>
+        <li onclick="window.location.href='index.html'">🏠 Home</li>
+        <li onclick="window.location.href='trending.html'">📈 Trending</li>
+        <li onclick="window.open('https://redstone.finance/', '_blank')">ℹ️ About RedStone</li>
+        <li onclick="window.open('https://discord.gg/redstonedefi', '_blank')">💬 Contact</li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <h1>🎥 Video Vault</h1>
+      <p>Watch our collection of meme videos here!</p>
+
+      <div class="video-gallery">
+        <video src="video8.mp4" onclick="openVideoModal(this)" muted></video>
+        <video src="video9.mp4" onclick="openVideoModal(this)" muted></video>
+        <video src="video10.mp4" onclick="openVideoModal(this)" muted></video>
+        <video src="video11.mp4" onclick="openVideoModal(this)" muted></video>
+        <video src="video12.mp4" onclick="openVideoModal(this)" muted></video>
+    
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal Section -->
+  <div id="videoModal" class="modal">
+    <span class="close-btn" onclick="closeVideoModal()">&times;</span>
+    <a id="downloadVideoBtn" class="download-btn" href="#" download>⬇ Download</a>
+    <video id="modalVideo" class="modal-content" controls autoplay></video>
+  </div>
+
+  <script>
+    const videoModal = document.getElementById("videoModal");
+    const modalVideo = document.getElementById("modalVideo");
+    const downloadVideoBtn = document.getElementById("downloadVideoBtn");
+
+    function openVideoModal(videoElement) {
+      videoModal.style.display = "flex";
+      modalVideo.src = videoElement.src;
+      downloadVideoBtn.href = videoElement.src;
+    }
+
+    function closeVideoModal() {
+      videoModal.style.display = "none";
+      modalVideo.pause();
+    }
+
+    // Close modal when clicking outside the video
+    window.onclick = function(event) {
+      if (event.target === videoModal) {
+        closeVideoModal();
+      }
+    }
+  </script>
+</body>
+</html>

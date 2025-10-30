@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trending Memes</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* শুধুমাত্র Trending পেজের হাইলাইট টেক্সটের জন্য */
+    .highlight-box {
+      background-color: #fff;
+      color: #b30000;
+      border: 2px solid #b30000;
+      padding: 40px 30px;
+      margin: 120px auto;
+      width: 75%;
+      border-radius: 20px;
+      font-size: 1.4rem;
+      font-weight: 600;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(179, 0, 0, 0.2);
+    }
+
+    .highlight-box:hover {
+      transform: scale(1.02);
+      transition: 0.3s ease;
+      box-shadow: 0 0 30px rgba(179, 0, 0, 0.35);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="trending.html" class="active">Trending</a></li>
+        <li><a href="https://redstone.finance/" target="_blank">About RedStone</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <div class="highlight-box">
+        Explore the latest trends in the <b>RedStone world</b> — from community jokes to legendary on-chain moments.<br><br>
+        <span style="font-weight: 700; font-size: 1.6rem;">Stay updated, stay entertained 🔴</span>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
